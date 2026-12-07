@@ -474,6 +474,28 @@ dialog.wa-dialog::backdrop{background:rgba(8,8,10,.7);backdrop-filter:blur(4px)}
   .hero h1 .w>span{transform:none}
   .fade-in{opacity:1}
 }
+
+/* ===== Mobile width fix: nothing may push the page wider than the screen ===== */
+html,body{max-width:100%}
+body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+main,.site-footer,.stats-band{overflow-x:clip}
+img,svg,video,iframe,table{max-width:100%}
+@media (max-width:760px){
+  html.js .reveal.from-left,html.js .reveal.from-right{transform:translateY(30px)}
+  html.js .reveal.in{transform:none}
+  .marquee{transform:rotate(-1.2deg)}
+  .footer-word{font-size:15vw;margin-bottom:40px}
+  .hero h1{font-size:clamp(2.3rem,10.5vw,3.2rem);overflow-wrap:break-word}
+  h1,h2,h3{overflow-wrap:break-word}
+  .container{width:calc(100% - 32px)}
+  .contact-list a{word-break:break-word}
+  .intent{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .intent a{padding:12px 10px}
+  .intent strong{font-size:1.08rem}
+  .plans,.compare,.grid{min-width:0}
+  .cmp-pair>div,.stat{min-width:0}
+}
 </style>
 
 <script type="application/ld+json">
