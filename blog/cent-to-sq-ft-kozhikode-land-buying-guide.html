@@ -553,6 +553,50 @@ img,svg,video,iframe,table{max-width:100%}
   .cmp-pair>div,.stat{min-width:0}
 }
 
+/* ===== Mobile motion: lit skyline in the hero + stronger scroll effects ===== */
+.tower.mid{display:none}
+@media (max-width:900px){
+  .hero{min-height:auto;padding-bottom:0}
+  .tower-wrap{display:block;order:0;height:270px;margin:30px -20px 0;position:relative;overflow:hidden;pointer-events:none}
+  .tower-wrap::before{content:"";position:absolute;left:50%;top:30%;width:120%;height:90%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(214,168,58,.22),transparent);animation:glow 5s ease-in-out infinite}
+  .tower-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--ink));z-index:2}
+  .tower{width:48%;right:16px;top:44px;bottom:auto;padding:20px 16px 0;gap:10px;transform:none !important;animation:rise-in 1.4s var(--ease) .3s both}
+  .tower::before{left:16px;right:16px;top:-10px;height:10px}
+  .tower.small{left:16px;width:32%;padding:16px 12px 0;gap:9px;opacity:.9;top:96px;bottom:auto;animation-delay:.15s}
+  .tower.mid{display:grid;left:37%;right:auto;width:22%;padding:14px 11px 0;gap:8px;grid-template-columns:repeat(2,1fr);opacity:.7;top:128px;bottom:auto;animation-delay:.45s}
+  .crane{right:auto;left:22%;top:0;width:112px;opacity:.65;transform:none !important}
+  .win.lit{box-shadow:0 0 14px rgba(214,168,58,.55)}
+  .hero-foot{margin-top:0;padding:22px 0 28px;border-top:1px solid var(--ink-line);position:relative;z-index:3}
+}
+@keyframes rise-in{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+
+@media (max-width:760px){
+  /* cards rise, sharpen and settle as they scroll into view */
+  html.js .reveal{transform:translateY(48px) scale(.96);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+  html.js .reveal.from-left,html.js .reveal.from-right{transform:translateY(48px) scale(.96)}
+  html.js .reveal.in{transform:none;filter:none}
+  [data-stagger] > .reveal{--d:0s !important}
+  /* touch feedback (phones have no hover) */
+  .svc:active,.stay:active,.listing:active,.plan:active,.loc-card:active,.amen:active,.card:active,.intent a:active{transform:scale(.97);transition-duration:.15s}
+  .btn:active{transform:scale(.96)}
+  /* gold sweep across the stats band */
+  .stats{position:relative}
+  .stats::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(214,168,58,.16) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 4.5s ease-in-out 1.5s infinite;pointer-events:none}
+}
+/* icons pop in when their card appears */
+@keyframes icpop{0%{transform:scale(.3) rotate(-25deg);opacity:0}70%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none;opacity:1}}
+.svc.in .ic,.amen.in .fi{animation:icpop .9s var(--ease) .25s backwards}
+
+/* Battery-saver / "reduce motion" phones: keep soft fades and the window lights, drop big movement */
+@media (prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:0;transform:none !important;filter:none !important;transition:opacity .8s ease !important;transition-delay:var(--d,0s) !important}
+  html.js .reveal.in{opacity:1}
+  .win{transition:background .9s ease,box-shadow .9s ease !important}
+  .hero h1 .w>span{transform:none}
+  .fade-in{opacity:1}
+}
+
 .byline{color:var(--muted);font-size:.92rem;margin:0 0 18px}
 .article h2{margin-top:1.6em}
 .article ul,.article ol{padding-left:1.2em;color:var(--muted)}
@@ -600,7 +644,7 @@ img,svg,video,iframe,table{max-width:100%}
       </div>
       <a href="/#faq">FAQ</a>
       <a href="/blog/">Blog</a>
-      <a class="btn sm gold" href="https://wa.me/918891606806" data-wa="General enquiry">WhatsApp us</a>
+      <a class="btn sm gold" href="https://wa.me/919249539290" data-wa="General enquiry">WhatsApp us</a>
     </nav>
   </div>
 </header>
@@ -658,7 +702,7 @@ img,svg,video,iframe,table{max-width:100%}
 
 <h2>Before your next site visit</h2>
 <p>Write down three things: how many cents you need, the smallest you would accept, and what has to fit on it, such as parking, a well or space for parents on the ground floor. Then each plot gets judged against your list, not against the seller's enthusiasm. If you are still weighing whether to buy at all, start with <a href="/blog/rent-or-buy-house-kozhikode-how-to-decide.html">rent or buy in Kozhikode</a>.</p>
-<p>You can see how we help on our <a href="/pages/buy-sell-property-kozhikode.html">buy and sell property page</a>. If you would like to ask about a home or land you are considering, message us on WhatsApp at +91 88916 06806 with your name and a convenient date to talk or visit.</p>
+<p>You can see how we help on our <a href="/pages/buy-sell-property-kozhikode.html">buy and sell property page</a>. If you would like to ask about a home or land you are considering, message us on WhatsApp at +91 92495 39290 with your name and a convenient date to talk or visit.</p>
   </div>
 </article>
 <section class="faq"><div class="container prose"><span class="eyebrow">Quick answers</span><h2>Common questions</h2>
@@ -719,8 +763,8 @@ img,svg,video,iframe,table{max-width:100%}
       <div>
         <h3>Contact</h3>
         <ul>
-          <li><a href="https://wa.me/918891606806" data-wa="General enquiry">+91 92495 39290</a></li>
-          <li><a href="https://wa.me/918891606806" data-wa="General enquiry">+91 88916 06806</a></li>
+          <li><a href="https://wa.me/919249539290" data-wa="General enquiry">+91 92495 39290</a></li>
+          <li><a href="tel:+918891606806">+91 88916 06806</a></li>
           <li><a href="mailto:kalathilgroupindia@gmail.com">kalathilgroupindia@gmail.com</a></li>
           <li><a href="https://www.instagram.com/kalathil.properties/" target="_blank" rel="noopener me">Instagram @kalathil.properties</a></li>
           <li>Kommeri (PO), Calicut 673007</li>
@@ -734,15 +778,15 @@ img,svg,video,iframe,table{max-width:100%}
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/918891606806" data-wa="General enquiry" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></a>
-<div class="mobile-bar"><a class="btn ghost" href="tel:+919249539290">Call</a><a class="btn wa" href="https://wa.me/918891606806" data-wa="General enquiry">WhatsApp</a></div>
+<a class="wa-float" href="https://wa.me/919249539290" data-wa="General enquiry" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<div class="mobile-bar"><a class="btn ghost" href="tel:+919249539290">Call</a><a class="btn wa" href="https://wa.me/919249539290" data-wa="General enquiry">WhatsApp</a></div>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
 /* Kalathil Properties — site behaviour
    Every phone number / WhatsApp button opens a short form (name + required date)
    and then opens WhatsApp with a ready-made message.
    >>> Change the WhatsApp number here only: <<< */
-var KALATHIL_WHATSAPP = "918891606806";
+var KALATHIL_WHATSAPP = "919249539290";
 
 (function () {
   "use strict";
@@ -848,7 +892,7 @@ var KALATHIL_WHATSAPP = "918891606806";
       '<p>Tell us your name and the date you need. We reply on WhatsApp.</p></div>' +
       '<button class="dlg-close" type="button" aria-label="Close">×</button></div>' +
       '<div class="dlg-body"><form class="wa-form" novalidate>' + formHTML() + '</form>' +
-      '<p class="dlg-alt">Prefer to talk? <a href="tel:+' + KALATHIL_WHATSAPP + '">Call +91 88916 06806</a></p></div>';
+      '<p class="dlg-alt">Prefer to talk? <a href="tel:+' + KALATHIL_WHATSAPP + '">Call +91 92495 39290</a></p></div>';
     document.body.appendChild(dialog);
     var dForm = dialog.querySelector("form");
     dForm.noValidate = false;
@@ -889,7 +933,7 @@ document.addEventListener('DOMContentLoaded',function(){
   items.forEach(function(el,i){ if(el.classList.contains("container")||el.classList.contains("prose")||el.classList.contains("grid")) return; el.classList.add("reveal"); });
   document.querySelectorAll("main .grid").forEach(function(g){ Array.prototype.forEach.call(g.children,function(c,i){ c.style.setProperty("--d",(i*0.08)+"s"); }); });
   var targets=document.querySelectorAll(".reveal");
-  if("IntersectionObserver" in window && !reduce){
+  if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); },{threshold:0.1,rootMargin:"0px 0px -5% 0px"});
     targets.forEach(function(el){ io.observe(el); });
   } else { targets.forEach(function(el){ el.classList.add("in"); }); }

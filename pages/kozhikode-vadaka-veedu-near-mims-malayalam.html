@@ -547,6 +547,50 @@ img,svg,video,iframe,table{max-width:100%}
   .plans,.compare,.grid{min-width:0}
   .cmp-pair>div,.stat{min-width:0}
 }
+
+/* ===== Mobile motion: lit skyline in the hero + stronger scroll effects ===== */
+.tower.mid{display:none}
+@media (max-width:900px){
+  .hero{min-height:auto;padding-bottom:0}
+  .tower-wrap{display:block;order:0;height:270px;margin:30px -20px 0;position:relative;overflow:hidden;pointer-events:none}
+  .tower-wrap::before{content:"";position:absolute;left:50%;top:30%;width:120%;height:90%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(214,168,58,.22),transparent);animation:glow 5s ease-in-out infinite}
+  .tower-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--ink));z-index:2}
+  .tower{width:48%;right:16px;top:44px;bottom:auto;padding:20px 16px 0;gap:10px;transform:none !important;animation:rise-in 1.4s var(--ease) .3s both}
+  .tower::before{left:16px;right:16px;top:-10px;height:10px}
+  .tower.small{left:16px;width:32%;padding:16px 12px 0;gap:9px;opacity:.9;top:96px;bottom:auto;animation-delay:.15s}
+  .tower.mid{display:grid;left:37%;right:auto;width:22%;padding:14px 11px 0;gap:8px;grid-template-columns:repeat(2,1fr);opacity:.7;top:128px;bottom:auto;animation-delay:.45s}
+  .crane{right:auto;left:22%;top:0;width:112px;opacity:.65;transform:none !important}
+  .win.lit{box-shadow:0 0 14px rgba(214,168,58,.55)}
+  .hero-foot{margin-top:0;padding:22px 0 28px;border-top:1px solid var(--ink-line);position:relative;z-index:3}
+}
+@keyframes rise-in{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+
+@media (max-width:760px){
+  /* cards rise, sharpen and settle as they scroll into view */
+  html.js .reveal{transform:translateY(48px) scale(.96);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+  html.js .reveal.from-left,html.js .reveal.from-right{transform:translateY(48px) scale(.96)}
+  html.js .reveal.in{transform:none;filter:none}
+  [data-stagger] > .reveal{--d:0s !important}
+  /* touch feedback (phones have no hover) */
+  .svc:active,.stay:active,.listing:active,.plan:active,.loc-card:active,.amen:active,.card:active,.intent a:active{transform:scale(.97);transition-duration:.15s}
+  .btn:active{transform:scale(.96)}
+  /* gold sweep across the stats band */
+  .stats{position:relative}
+  .stats::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(214,168,58,.16) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 4.5s ease-in-out 1.5s infinite;pointer-events:none}
+}
+/* icons pop in when their card appears */
+@keyframes icpop{0%{transform:scale(.3) rotate(-25deg);opacity:0}70%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none;opacity:1}}
+.svc.in .ic,.amen.in .fi{animation:icpop .9s var(--ease) .25s backwards}
+
+/* Battery-saver / "reduce motion" phones: keep soft fades and the window lights, drop big movement */
+@media (prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:0;transform:none !important;filter:none !important;transition:opacity .8s ease !important;transition-delay:var(--d,0s) !important}
+  html.js .reveal.in{opacity:1}
+  .win{transition:background .9s ease,box-shadow .9s ease !important}
+  .hero h1 .w>span{transform:none}
+  .fade-in{opacity:1}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -603,7 +647,7 @@ img,svg,video,iframe,table{max-width:100%}
                                               "name":  "കുറച്ചു ദിവസത്തേക്കോ ആഴ്ചകളിലേക്കോ വീട് കിട്ടുമോ?",
                                               "acceptedAnswer":  {
                                                                      "@type":  "Answer",
-                                                                     "text":  "വീടിന്റെ ലഭ്യത അനുസരിച്ച് ദിവസം, ആഴ്ച, മാസം, ദീർഘകാലം എന്നിങ്ങനെ താമസിക്കാം. നിങ്ങളുടെ തീയതികൾ +91 88916 06806 എന്ന വാട്സ്ആപ്പ് നമ്പറിൽ അയച്ച് ചോദിക്കുക."
+                                                                     "text":  "വീടിന്റെ ലഭ്യത അനുസരിച്ച് ദിവസം, ആഴ്ച, മാസം, ദീർഘകാലം എന്നിങ്ങനെ താമസിക്കാം. നിങ്ങളുടെ തീയതികൾ +91 92495 39290 എന്ന വാട്സ്ആപ്പ് നമ്പറിൽ അയച്ച് ചോദിക്കുക."
                                                                  }
                                           },
                                           {
@@ -663,7 +707,7 @@ img,svg,video,iframe,table{max-width:100%}
       </div>
       <a href="/#faq">FAQ</a>
       <a href="/blog/">Blog</a>
-      <a class="btn sm gold" href="https://wa.me/918891606806" data-wa="Furnished home near MIMS">WhatsApp us</a>
+      <a class="btn sm gold" href="https://wa.me/919249539290" data-wa="Furnished home near MIMS">WhatsApp us</a>
     </nav>
   </div>
 </header>
@@ -674,12 +718,12 @@ img,svg,video,iframe,table{max-width:100%}
   <div class="container prose">
     <span class="eyebrow">Kalathil Properties · Kozhikode</span>
     <h1>കോഴിക്കോട് MIMS ആശുപത്രിക്കടുത്ത് ഫർണിഷ്ഡ് വാടക വീട്</h1>
-    <div class="callout" lang="en" style="margin:20px 0"><h2 style="font-size:1.15rem">English summary</h2><p>This Malayalam guide is for families looking for a furnished rental house near Aster MIMS Hospital, Kozhikode (Calicut). Furnished homes start from ₹10,000 per month; there are 11 units (studios, 2BHK and 3BHK) with a gas cooking facility, good drinking water and car access. Send your name and dates on WhatsApp to +91 88916 06806. We are not affiliated with any hospital.</p></div>
-    <p class="lead"><strong>ചുരുക്കത്തിൽ:</strong> ചികിത്സയ്ക്കായി കോഴിക്കോട്ട് ആഴ്ചകളോ മാസങ്ങളോ താമസിക്കേണ്ടവർക്ക് Aster MIMS ആശുപത്രി ഭാഗത്ത് ഫർണിഷ്ഡ് വീടുകൾ ലഭ്യമാണ്. വാടക മാസം ₹10,000 മുതൽ. പേരും വേണ്ട തീയതിയും +91 88916 06806 എന്ന നമ്പറിൽ വാട്സ്ആപ്പ് ചെയ്താൽ ഒഴിവുള്ള വീടുകളുടെ വിവരം അറിയിക്കും.</p>
+    <div class="callout" lang="en" style="margin:20px 0"><h2 style="font-size:1.15rem">English summary</h2><p>This Malayalam guide is for families looking for a furnished rental house near Aster MIMS Hospital, Kozhikode (Calicut). Furnished homes start from ₹10,000 per month; there are 11 units (studios, 2BHK and 3BHK) with a gas cooking facility, good drinking water and car access. Send your name and dates on WhatsApp to +91 92495 39290. We are not affiliated with any hospital.</p></div>
+    <p class="lead"><strong>ചുരുക്കത്തിൽ:</strong> ചികിത്സയ്ക്കായി കോഴിക്കോട്ട് ആഴ്ചകളോ മാസങ്ങളോ താമസിക്കേണ്ടവർക്ക് Aster MIMS ആശുപത്രി ഭാഗത്ത് ഫർണിഷ്ഡ് വീടുകൾ ലഭ്യമാണ്. വാടക മാസം ₹10,000 മുതൽ. പേരും വേണ്ട തീയതിയും +91 92495 39290 എന്ന നമ്പറിൽ വാട്സ്ആപ്പ് ചെയ്താൽ ഒഴിവുള്ള വീടുകളുടെ വിവരം അറിയിക്കും.</p>
     <p class="price-line">ഫർണിഷ്ഡ് വീടുകൾ <strong>മാസം ₹10,000 മുതൽ</strong></p>
     <div class="actions">
-      <a class="btn wa" href="https://wa.me/918891606806" data-wa="Furnished home near MIMS">വാട്സ്ആപ്പിൽ അന്വേഷിക്കുക</a>
-      <a class="btn outline" href="https://wa.me/918891606806" data-wa="Furnished home near MIMS">+91 88916 06806</a>
+      <a class="btn wa" href="https://wa.me/919249539290" data-wa="Furnished home near MIMS">വാട്സ്ആപ്പിൽ അന്വേഷിക്കുക</a>
+      <a class="btn outline" href="https://wa.me/919249539290" data-wa="Furnished home near MIMS">+91 92495 39290</a>
     </div>
   </div>
 </section>
@@ -732,7 +776,7 @@ img,svg,video,iframe,table{max-width:100%}
 <p>താക്കോൽ വാങ്ങുമ്പോൾ പത്തു മിനിറ്റ് എടുത്ത് വീട് ഒന്ന് നടന്നു കാണുക. ലൈറ്റ്, ഫാൻ, ടാപ്പ്, ഗ്യാസ് അടുപ്പ്, വാതിലിന്റെ പൂട്ട് എന്നിവ പ്രവർത്തിക്കുന്നുണ്ടോ എന്ന് നോക്കുക. എന്തെങ്കിലും കുറവോ കേടോ കണ്ടാൽ അപ്പോൾ തന്നെ അറിയിക്കുക. അടിയന്തര സാഹചര്യത്തിൽ ആരെ വിളിക്കണം എന്നതും ചോദിച്ച് ഫോണിൽ സേവ് ചെയ്തു വയ്ക്കുക.</p>
 
 <h2>എങ്ങനെ അന്വേഷിക്കാം?</h2>
-<p><strong>+91 88916 06806</strong> എന്ന വാട്സ്ആപ്പ് നമ്പറിൽ ഒരു സന്ദേശം അയച്ചാൽ മതി. മലയാളത്തിൽ തന്നെ എഴുതാം. ഇത്രയും കാര്യങ്ങൾ ചേർക്കുക: നിങ്ങളുടെ പേര്, വീട് വേണ്ട തീയതി, എത്ര നാളത്തേക്ക്, എത്ര പേർ, ഏത് ആശുപത്രിക്കടുത്ത്. ഒഴിവുള്ള വീടുകളുടെ ഫോട്ടോയും വാടകയും വ്യവസ്ഥകളും ഞങ്ങൾ മറുപടിയായി അയക്കും. രോഗവിവരങ്ങൾ വിശദമായി പറയേണ്ടതില്ല. ഞങ്ങളുടെ ക്ലയന്റുകളുടെ സ്വകാര്യ വിവരങ്ങളോ ചികിത്സാ വിവരങ്ങളോ ഞങ്ങൾ പങ്കുവയ്ക്കില്ല.</p>
+<p><strong>+91 92495 39290</strong> എന്ന വാട്സ്ആപ്പ് നമ്പറിൽ ഒരു സന്ദേശം അയച്ചാൽ മതി. മലയാളത്തിൽ തന്നെ എഴുതാം. ഇത്രയും കാര്യങ്ങൾ ചേർക്കുക: നിങ്ങളുടെ പേര്, വീട് വേണ്ട തീയതി, എത്ര നാളത്തേക്ക്, എത്ര പേർ, ഏത് ആശുപത്രിക്കടുത്ത്. ഒഴിവുള്ള വീടുകളുടെ ഫോട്ടോയും വാടകയും വ്യവസ്ഥകളും ഞങ്ങൾ മറുപടിയായി അയക്കും. രോഗവിവരങ്ങൾ വിശദമായി പറയേണ്ടതില്ല. ഞങ്ങളുടെ ക്ലയന്റുകളുടെ സ്വകാര്യ വിവരങ്ങളോ ചികിത്സാ വിവരങ്ങളോ ഞങ്ങൾ പങ്കുവയ്ക്കില്ല.</p>
 <p>നാട്ടിൽ ഇല്ലാത്ത ബന്ധുക്കൾക്കും, ഗൾഫിലോ മറ്റു സ്ഥലങ്ങളിലോ ഇരുന്ന്, വീട്ടുകാർക്കു വേണ്ടി അന്വേഷിക്കാം. വീഡിയോ കോളിലൂടെ വീട് കാണാൻ കഴിയുമോ എന്ന് ചോദിക്കുക. വീട് വാങ്ങാനോ വിൽക്കാനോ ആലോചിക്കുന്നവർക്ക് <a href="buy-sell-property-kozhikode.html">കോഴിക്കോട്ടെ വസ്തു ഇടപാടുകളെക്കുറിച്ചുള്ള പേജും</a>, മറ്റു വാടക സാധ്യതകൾക്ക് <a href="furnished-rentals-kozhikode.html">ഫർണിഷ്ഡ് വാടക വീടുകളുടെ പേജും</a> ഉണ്ട്.</p>
 <p class="note">കലത്തിൽ പ്രോപ്പർട്ടീസ് ഒരു ആശുപത്രിയുമായും ബന്ധമുള്ള സ്ഥാപനമല്ല. ആശുപത്രികളുടെ പേര് സ്ഥലം സൂചിപ്പിക്കാൻ മാത്രമാണ്. ലഭ്യതയും വാടകയും അന്വേഷണ സമയത്ത് ഉറപ്പാക്കും.</p>
   </div>
@@ -743,7 +787,7 @@ img,svg,video,iframe,table{max-width:100%}
       <span class="eyebrow">FAQ</span>
       <h2>സാധാരണ ചോദ്യങ്ങൾ</h2>
 <details><summary>കോഴിക്കോട് MIMS ആശുപത്രിക്കടുത്ത് ഫർണിഷ്ഡ് വീടിന് എത്രയാണ് വാടക?</summary><p>കലത്തിൽ പ്രോപ്പർട്ടീസിന്റെ ഫർണിഷ്ഡ് വീടുകളുടെ വാടക മാസം ₹10,000 മുതലാണ്. കൃത്യമായ തുക വീടിന്റെ വലുപ്പം, സ്ഥലം, താമസിക്കുന്ന കാലാവധി എന്നിവ അനുസരിച്ച് മാറും. അന്വേഷിക്കുമ്പോൾ അത് എഴുതി ഉറപ്പിക്കണം.</p></details>
-<details><summary>കുറച്ചു ദിവസത്തേക്കോ ആഴ്ചകളിലേക്കോ വീട് കിട്ടുമോ?</summary><p>വീടിന്റെ ലഭ്യത അനുസരിച്ച് ദിവസം, ആഴ്ച, മാസം, ദീർഘകാലം എന്നിങ്ങനെ താമസിക്കാം. നിങ്ങളുടെ തീയതികൾ +91 88916 06806 എന്ന വാട്സ്ആപ്പ് നമ്പറിൽ അയച്ച് ചോദിക്കുക.</p></details>
+<details><summary>കുറച്ചു ദിവസത്തേക്കോ ആഴ്ചകളിലേക്കോ വീട് കിട്ടുമോ?</summary><p>വീടിന്റെ ലഭ്യത അനുസരിച്ച് ദിവസം, ആഴ്ച, മാസം, ദീർഘകാലം എന്നിങ്ങനെ താമസിക്കാം. നിങ്ങളുടെ തീയതികൾ +91 92495 39290 എന്ന വാട്സ്ആപ്പ് നമ്പറിൽ അയച്ച് ചോദിക്കുക.</p></details>
 <details><summary>വീട്ടിൽ ഭക്ഷണം പാകം ചെയ്യാൻ സൗകര്യമുണ്ടോ?</summary><p>ഉണ്ട്. ഗ്യാസ് അടുപ്പിൽ പാചകം ചെയ്യാനുള്ള സൗകര്യവും നല്ല കുടിവെള്ളവും ഉണ്ട്. രോഗിയുടെ ഭക്ഷണകാര്യത്തിൽ ആശുപത്രിയിലെ ഡോക്ടർമാർ പറയുന്നത് അനുസരിക്കുക.</p></details>
 <details><summary>കലത്തിൽ പ്രോപ്പർട്ടീസിന് ആശുപത്രിയുമായി ബന്ധമുണ്ടോ?</summary><p>ഇല്ല. ഇത് സ്വതന്ത്രമായി പ്രവർത്തിക്കുന്ന ഒരു കുടുംബ സ്ഥാപനമാണ്. ഒരു ആശുപത്രിയുമായും ഔദ്യോഗിക ബന്ധമില്ല. ആശുപത്രികളുടെ പേര് സ്ഥലം മനസ്സിലാക്കാൻ മാത്രമാണ് ഉപയോഗിക്കുന്നത്.</p></details>
     </div>
@@ -803,8 +847,8 @@ img,svg,video,iframe,table{max-width:100%}
       <div>
         <h3>Contact</h3>
         <ul>
-          <li><a href="https://wa.me/918891606806" data-wa="General enquiry">+91 92495 39290</a></li>
-          <li><a href="https://wa.me/918891606806" data-wa="General enquiry">+91 88916 06806</a></li>
+          <li><a href="https://wa.me/919249539290" data-wa="General enquiry">+91 92495 39290</a></li>
+          <li><a href="tel:+918891606806">+91 88916 06806</a></li>
           <li><a href="mailto:kalathilgroupindia@gmail.com">kalathilgroupindia@gmail.com</a></li>
           <li><a href="https://www.instagram.com/kalathil.properties/" target="_blank" rel="noopener me">Instagram @kalathil.properties</a></li>
           <li>Kommeri (PO), Calicut 673007</li>
@@ -818,15 +862,15 @@ img,svg,video,iframe,table{max-width:100%}
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/918891606806" data-wa="Furnished home near MIMS" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></a>
-<div class="mobile-bar"><a class="btn ghost" href="tel:+919249539290">Call</a><a class="btn wa" href="https://wa.me/918891606806" data-wa="Furnished home near MIMS">WhatsApp</a></div>
+<a class="wa-float" href="https://wa.me/919249539290" data-wa="Furnished home near MIMS" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<div class="mobile-bar"><a class="btn ghost" href="tel:+919249539290">Call</a><a class="btn wa" href="https://wa.me/919249539290" data-wa="Furnished home near MIMS">WhatsApp</a></div>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
 /* Kalathil Properties — site behaviour
    Every phone number / WhatsApp button opens a short form (name + required date)
    and then opens WhatsApp with a ready-made message.
    >>> Change the WhatsApp number here only: <<< */
-var KALATHIL_WHATSAPP = "918891606806";
+var KALATHIL_WHATSAPP = "919249539290";
 
 (function () {
   "use strict";
@@ -932,7 +976,7 @@ var KALATHIL_WHATSAPP = "918891606806";
       '<p>Tell us your name and the date you need. We reply on WhatsApp.</p></div>' +
       '<button class="dlg-close" type="button" aria-label="Close">×</button></div>' +
       '<div class="dlg-body"><form class="wa-form" novalidate>' + formHTML() + '</form>' +
-      '<p class="dlg-alt">Prefer to talk? <a href="tel:+' + KALATHIL_WHATSAPP + '">Call +91 88916 06806</a></p></div>';
+      '<p class="dlg-alt">Prefer to talk? <a href="tel:+' + KALATHIL_WHATSAPP + '">Call +91 92495 39290</a></p></div>';
     document.body.appendChild(dialog);
     var dForm = dialog.querySelector("form");
     dForm.noValidate = false;
@@ -973,7 +1017,7 @@ document.addEventListener('DOMContentLoaded',function(){
   items.forEach(function(el,i){ if(el.classList.contains("container")||el.classList.contains("prose")||el.classList.contains("grid")) return; el.classList.add("reveal"); });
   document.querySelectorAll("main .grid").forEach(function(g){ Array.prototype.forEach.call(g.children,function(c,i){ c.style.setProperty("--d",(i*0.08)+"s"); }); });
   var targets=document.querySelectorAll(".reveal");
-  if("IntersectionObserver" in window && !reduce){
+  if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); },{threshold:0.1,rootMargin:"0px 0px -5% 0px"});
     targets.forEach(function(el){ io.observe(el); });
   } else { targets.forEach(function(el){ el.classList.add("in"); }); }
